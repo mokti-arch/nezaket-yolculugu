@@ -78,7 +78,7 @@ footer{padding:30px 0 40px;color:var(--soft);font-weight:700;text-align:center;f
 <div class="cta"><h2>Yolculuğa hazır mısınız?</h2><p>Bir dokunuşla başlayın, kurulum gerekmez.</p><a class="btn" href="uygulama.html">Uygulamaya giriş →</a></div>
 </main>
 <footer>Murat Ökti · 2. Sınıf Öğretmeni</footer>
-<script>{
+<script>(function(){"use strict";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L=[
  {k:0,ad:"Başlangıç",need:0,c:"#f7a8a0"},
@@ -118,4 +118,4 @@ const S2=["Selam vermek","Sırasını beklemek","Sözünü kesmeden dinlemek","A
 
 document.getElementById("s1").innerHTML=S1.map(s=>`<span>${esc(s)}</span>`).join("");
 document.getElementById("s2").innerHTML=S2.map(s=>`<span>${esc(s)}</span>`).join("");
-}</script></body></html>
+})();</script></body></html>

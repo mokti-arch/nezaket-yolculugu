@@ -172,8 +172,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </div>
 
 
-<script>
-{
+<script>(function(){"use strict";
 const L=[
  {k:0,ad:"Başlangıç",need:0,c:"#f7a8a0"},
  {k:1,ad:"Bronz",need:5,c:"#c98243"},
@@ -183,7 +182,7 @@ const L=[
 {let t=0;for(const l of L){t+=l.need;l.min=t}}
 const S1=["Günaydın","Lütfen","Teşekkür ederim","Rica ederim","Özür dilerim","Müsaade eder misin?","Eline sağlık","Afiyet olsun","Yardım edebilir miyim?","İyi geceler"];
 const S2=["Selam verdi","Sırasını bekledi","Sözünü kesmeden dinledi","Ağzı doluyken konuşmadı","Kapıyı çalıp izin istedi","Oyuncağını paylaştı"];
-const $=id=>document.getElementById(id);
+const el=id=>document.getElementById(id);
 const KEY="nezaket-v1";
 let st={ad:"",g:"",hafta:"",log:[],gecmis:[]};
 try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
@@ -220,45 +219,45 @@ function hero(g,lv){
  return `<svg viewBox="0 0 200 220" role="img" aria-label="${esc(L[lv].ad)} seviyesi karakteri">${s}</svg>`;
 }
 
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)}
+function toast(t){const e=el("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)}
 
 function render(){
  rollWeek();save();
  const n=st.log.length,lv=levelOf(n),nx=L[lv.k+1];
- $("hi").textContent="Merhaba "+st.ad+"!";
- $("week").textContent=weekLabel(st.hafta);
- $("hero").innerHTML=hero(st.g,lv.k);
- $("lvl").textContent=lv.k===0?"Yolculuk başladı":lv.k===4?"Taç kazandı!":lv.ad+" seviye";
+ el("hi").textContent="Merhaba "+st.ad+"!";
+ el("week").textContent=weekLabel(st.hafta);
+ el("hero").innerHTML=hero(st.g,lv.k);
+ el("lvl").textContent=lv.k===0?"Yolculuk başladı":lv.k===4?"Taç kazandı!":lv.ad+" seviye";
  
- $("crown").classList.toggle("hide",lv.k!==4);
- $("tot").textContent=n;
- const done=nx?n-lv.min:1,need=nx?nx.need:1;$("fill").style.width=Math.min(100,done/need*100)+"%";
- $("trk").setAttribute("aria-valuemax",need);$("trk").setAttribute("aria-valuenow",done);
- $("nxt").textContent=nx?`${nx.k===4?"Taç":nx.ad} seviyesi: ${done} / ${nx.need}. Tamamlamak için ${nx.need-done} nazik davranış kaldı.`:"Tebrikler! Bütün seviyeler tamamlandı, bu haftanın tacı senin. Nezakete devam!";
+ el("crown").classList.toggle("hide",lv.k!==4);
+ el("tot").textContent=n;
+ const done=nx?n-lv.min:1,need=nx?nx.need:1;el("fill").style.width=Math.min(100,done/need*100)+"%";
+ el("trk").setAttribute("aria-valuemax",need);el("trk").setAttribute("aria-valuenow",done);
+ el("nxt").textContent=nx?`${nx.k===4?"Taç":nx.ad} seviyesi: ${done} / ${nx.need}. Tamamlamak için ${nx.need-done} nazik davranış kaldı.`:"Tebrikler! Bütün seviyeler tamamlandı, bu haftanın tacı senin. Nezakete devam!";
  const cnt={};for(const x of st.log)cnt[x]=(cnt[x]||0)+1;
  const card=(t,i)=>`<button type="button" class="tap${cnt[t]?" on":""}" data-t="${esc(t)}"><span class="pl" aria-hidden="true">+</span><span class="tx">${esc(t)}</span><span class="n">${cnt[t]||0}</span></button>`;
- $("g1").innerHTML=S1.map(card).join("");$("g2").innerHTML=S2.map(card).join("");
- $("pod").innerHTML=L.map(l=>`<div class="st${n>=l.min?" got":""}">${hero(st.g,l.k)}<b>${l.k===4?"En Nazik İnsan":esc(l.ad)}</b><small>${l.k?l.need+" davranış":"Başla"}</small></div>`).join("");
+ el("g1").innerHTML=S1.map(card).join("");el("g2").innerHTML=S2.map(card).join("");
+ el("pod").innerHTML=L.map(l=>`<div class="st${n>=l.min?" got":""}">${hero(st.g,l.k)}<b>${l.k===4?"En Nazik İnsan":esc(l.ad)}</b><small>${l.k?l.need+" davranış":"Başla"}</small></div>`).join("");
  const taclar=st.gecmis.filter(x=>x.lv===4).length;
- $("hist").textContent=st.gecmis.length?`Geçmiş haftalar: ${st.gecmis.length} hafta tamamlandı, ${taclar} kez taç kazanıldı.`:"";
- $("undo").disabled=!n;
+ el("hist").textContent=st.gecmis.length?`Geçmiş haftalar: ${st.gecmis.length} hafta tamamlandı, ${taclar} kez taç kazanıldı.`:"";
+ el("undo").disabled=!n;
 }
 
-function show(appMode){$("setup").classList.toggle("hide",appMode);$("app").classList.toggle("hide",!appMode);$("main").classList.toggle("hide",!appMode)}
+function show(appMode){el("setup").classList.toggle("hide",appMode);el("app").classList.toggle("hide",!appMode);el("main").classList.toggle("hide",!appMode)}
 
 let pickG=st.g;
-function paintPick(){$("pk").innerHTML=hero("kiz",0).replace(/^<svg[^>]*>|<\/svg>$/g,"");$("pe").innerHTML=hero("erkek",0).replace(/^<svg[^>]*>|<\/svg>$/g,"");for(const b of $("pick").children)b.setAttribute("aria-pressed",b.dataset.g===pickG)}
-$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pickG=b.dataset.g;paintPick()});
-$("start").addEventListener("click",()=>{const ad=$("nm").value.trim();if(!ad){$("err").textContent="Lütfen öğrencinin adını yazın.";return}if(!pickG){$("err").textContent="Lütfen bir karakter seçin.";return}$("err").textContent="";st.ad=ad;st.g=pickG;save();show(true);render()});
-$("edit").addEventListener("click",()=>{$("nm").value=st.ad;pickG=st.g;paintPick();$("start").textContent="Kaydet";show(false);window.scrollTo(0,0)});
+function paintPick(){el("pk").innerHTML=hero("kiz",0).replace(/^<svg[^>]*>|<\/svg>$/g,"");el("pe").innerHTML=hero("erkek",0).replace(/^<svg[^>]*>|<\/svg>$/g,"");for(const b of el("pick").children)b.setAttribute("aria-pressed",b.dataset.g===pickG)}
+el("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pickG=b.dataset.g;paintPick()});
+el("start").addEventListener("click",()=>{const ad=el("nm").value.trim();if(!ad){el("err").textContent="Lütfen öğrencinin adını yazın.";return}if(!pickG){el("err").textContent="Lütfen bir karakter seçin.";return}el("err").textContent="";st.ad=ad;st.g=pickG;save();show(true);render()});
+el("edit").addEventListener("click",()=>{el("nm").value=st.ad;pickG=st.g;paintPick();el("start").textContent="Kaydet";show(false);window.scrollTo(0,0)});
 document.addEventListener("click",e=>{const b=e.target.closest(".tap");if(!b)return;const before=levelOf(st.log.length).k;st.log.push(b.dataset.t);render();const after=levelOf(st.log.length).k;
- if(after>before){$("hero").classList.remove("pop");void $("hero").offsetWidth;$("hero").classList.add("pop");celebrate(after)}else toast(`“${b.dataset.t}” işaretlendi`)});
-$("undo").addEventListener("click",()=>{if(!st.log.length)return;const t=st.log.pop();render();toast(`“${t}” geri alındı`)});
+ if(after>before){el("hero").classList.remove("pop");void el("hero").offsetWidth;el("hero").classList.add("pop");celebrate(after)}else toast(`“${b.dataset.t}” işaretlendi`)});
+el("undo").addEventListener("click",()=>{if(!st.log.length)return;const t=st.log.pop();render();toast(`“${t}” geri alındı`)});
 
 let confRAF=0;
 function confetti(){
  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const c=$("conf"),x=c.getContext("2d"),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
+ const c=el("conf"),x=c.getContext("2d"),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
  const cols=["#ff6b5b","#f2b705","#5bc0ff","#7ad36b","#ff7ad9","#a77bff"];
  const P=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*W*.022,vy:-(Math.random()*H*.022+H*.008),r:(Math.random()*6+5)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
  const t0=performance.now();cancelAnimationFrame(confRAF);
@@ -267,19 +266,18 @@ function confetti(){
  confRAF=requestAnimationFrame(step);
 }
 function celebrate(lv){
- $("celFig").innerHTML=hero(st.g,lv);
- $("celT").textContent=lv===4?"👑 Taç senin!":"Tebrikler!";
- $("celP").textContent=lv===4?`${st.ad} bu haftanın En Nazik İnsanı oldu!`:`${st.ad} ${L[lv].ad} seviyeye ulaştı!`;
- $("cel").classList.add("show");confetti();setTimeout(()=>$("celOk").focus(),50);
+ el("celFig").innerHTML=hero(st.g,lv);
+ el("celT").textContent=lv===4?"👑 Taç senin!":"Tebrikler!";
+ el("celP").textContent=lv===4?`${st.ad} bu haftanın En Nazik İnsanı oldu!`:`${st.ad} ${L[lv].ad} seviyeye ulaştı!`;
+ el("cel").classList.add("show");confetti();setTimeout(()=>el("celOk").focus(),50);
 }
-function closeCel(){$("cel").classList.remove("show")}
-$("celOk").addEventListener("click",closeCel);
-$("cel").addEventListener("click",e=>{if(e.target===$("cel"))closeCel()});
+function closeCel(){el("cel").classList.remove("show")}
+el("celOk").addEventListener("click",closeCel);
+el("cel").addEventListener("click",e=>{if(e.target===el("cel"))closeCel()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCel()});
 
 paintPick();
 if(st.ad&&st.g){show(true);render()}else show(false);
-}
-</script>
+})();</script>
 </body>
 </html>
